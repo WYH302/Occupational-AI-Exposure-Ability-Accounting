@@ -34,6 +34,10 @@ M_OCHRE = "#C7934B"      # Soft Ochre (tree ensembles / OT accent)
 M_MIST = "#9BB5CE"       # Mist Blue-Gray (secondary neutral)
 M_SLATE = "#6F7D8C"      # Neutral Slate Gray (baselines / text-neutral)
 
+# Ultra-fine hairline black stroke for small markers/icons (bars remain 100% borderless)
+ICON_LW = 0.28
+HOLLOW_LW = 0.45
+
 TINT_NAVY = "#EEF3F8"
 TINT_NAVY_HDR = "#DCE7F2"
 TINT_TEAL = "#ECF5F2"
@@ -157,10 +161,10 @@ def build_fig0_teaser():
 
     leg_a = [
         Line2D([0], [0], marker="o", color="none", markerfacecolor=M_NAVY, markeredgecolor="#000000",
-               markeredgewidth=0.55, markersize=5.6,
+               markeredgewidth=ICON_LW, markersize=5.6,
                label=r"Actuaries ($Z=+1.200;\;P_o=1.76,\;N_o=0.56$)"),
         Line2D([0], [0], marker="s", color="none", markerfacecolor=M_TERRA, markeredgecolor="#000000",
-               markeredgewidth=0.55, markersize=5.2,
+               markeredgewidth=ICON_LW, markersize=5.2,
                label=r"Med. Transcr. ($Z=+1.196;\;P_o=1.99,\;N_o=0.80$)"),
     ]
     fig.legend(handles=leg_a, loc="upper center", bbox_to_anchor=(a_cx, 0.910),
@@ -168,15 +172,15 @@ def build_fig0_teaser():
 
     leg_b = [
         Line2D([0], [0], marker="*", color="none", markerfacecolor=M_TEAL, markeredgecolor="#000000",
-               markeredgewidth=0.5, markersize=7.2, label="M1/M2 Ridge"),
+               markeredgewidth=ICON_LW, markersize=7.2, label="M1/M2 Ridge"),
         Line2D([0], [0], marker="D", color="none", markerfacecolor=M_NAVY, markeredgecolor="#000000",
-               markeredgewidth=0.5, markersize=4.6, label="T1 Linear"),
+               markeredgewidth=ICON_LW, markersize=4.6, label="T1 Linear"),
         Line2D([0], [0], marker="^", color="none", markerfacecolor=M_OCHRE, markeredgecolor="#000000",
-               markeredgewidth=0.5, markersize=5.2, label="Trees"),
+               markeredgewidth=ICON_LW, markersize=5.2, label="Trees"),
         Line2D([0], [0], marker="s", color="none", markerfacecolor=M_TERRA, markeredgecolor="#000000",
-               markeredgewidth=0.5, markersize=4.8, label="MLP"),
+               markeredgewidth=ICON_LW, markersize=4.8, label="MLP"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor=M_SLATE, markeredgecolor="#000000",
-               markeredgewidth=0.5, markersize=4.8, label="Scalar/Abl."),
+               markeredgewidth=ICON_LW, markersize=4.8, label="Scalar/Abl."),
     ]
     fig.legend(handles=leg_b, loc="upper center", bbox_to_anchor=(b_cx, 0.910),
                ncol=5, frameon=False, fontsize=6.5, handletextpad=0.18, columnspacing=0.65)
@@ -200,9 +204,9 @@ def build_fig0_teaser():
 
     # Both occupations locked at the exact same height (+1.20) with clear gap from "+1.2" tick
     ax_s.scatter([x_spine - 0.04], [act["Z_llm"]], s=54, marker="o", facecolor=M_NAVY,
-                 edgecolor="#000000", linewidth=0.60, zorder=6)
+                 edgecolor="#000000", linewidth=ICON_LW, zorder=6)
     ax_s.scatter([x_spine + 0.16], [med["Z_llm"]], s=48, marker="s", facecolor=M_TERRA,
-                 edgecolor="#000000", linewidth=0.60, zorder=6)
+                 edgecolor="#000000", linewidth=ICON_LW, zorder=6)
     ax_s.text(x_spine + 0.06, 1.43, "+1.20", ha="center", va="bottom",
               fontsize=7.3, fontweight="bold", color="#000000")
 
@@ -227,10 +231,8 @@ def build_fig0_teaser():
     ax_d.axvline(0.0, color="#222222", linewidth=0.88, zorder=3)
     ax_d.grid(axis="x", linestyle=":", alpha=0.45, color="#AAAAAA", zorder=1)
 
-    ax_d.barh(y_pos + 0.18, act_vals, height=bar_h, facecolor=M_NAVY, edgecolor="#111111",
-              linewidth=0.45, zorder=4)
-    ax_d.barh(y_pos - 0.18, med_vals, height=bar_h, facecolor=M_TERRA, edgecolor="#111111",
-              linewidth=0.45, zorder=4)
+    ax_d.barh(y_pos + 0.18, act_vals, height=bar_h, facecolor=M_NAVY, edgecolor="none", zorder=4)
+    ax_d.barh(y_pos - 0.18, med_vals, height=bar_h, facecolor=M_TERRA, edgecolor="none", zorder=4)
 
     for idx, (av, mv) in enumerate(zip(act_vals, med_vals)):
         yp = y_pos[idx]
@@ -286,16 +288,16 @@ def build_fig0_teaser():
     ax_r.grid(axis="x", linestyle=":", alpha=0.45, color="#AAAAAA", zorder=0)
 
     # Top pair: Observed Exposure
-    ax_r.barh([y_top + 0.14], [obs_act], height=bh_r, facecolor=M_NAVY, edgecolor="#111111", linewidth=0.45, zorder=4)
-    ax_r.barh([y_top - 0.14], [obs_med], height=bh_r, facecolor=M_TERRA, edgecolor="#111111", linewidth=0.45, zorder=4)
+    ax_r.barh([y_top + 0.14], [obs_act], height=bh_r, facecolor=M_NAVY, edgecolor="none", zorder=4)
+    ax_r.barh([y_top - 0.14], [obs_med], height=bh_r, facecolor=M_TERRA, edgecolor="none", zorder=4)
     ax_r.text(obs_act + 2.8, y_top + 0.14, f"{obs_act:.1f}%", ha="left", va="center", fontsize=6.7, color="#000000", zorder=6)
     ax_r.text(obs_med + 2.8, y_top - 0.14, f"{obs_med:.1f}%", ha="left", va="center", fontsize=6.7, fontweight="bold", color="#000000", zorder=6)
     ax_r.text(0.0, y_top + 0.43, "Observed Exp.", ha="left", va="bottom", fontsize=6.9, fontweight="bold", color="#000000")
     ax_r.text(118.0, y_top + 0.43, r"$+58.2$ pp", ha="right", va="bottom", fontsize=6.7, fontweight="bold", color=M_TERRA)
 
     # Bottom pair: Directive Automation
-    ax_r.barh([y_bot + 0.14], [aut_act], height=bh_r, facecolor=M_NAVY, edgecolor="#111111", linewidth=0.45, zorder=4)
-    ax_r.barh([y_bot - 0.14], [aut_med], height=bh_r, facecolor=M_TERRA, edgecolor="#111111", linewidth=0.45, zorder=4)
+    ax_r.barh([y_bot + 0.14], [aut_act], height=bh_r, facecolor=M_NAVY, edgecolor="none", zorder=4)
+    ax_r.barh([y_bot - 0.14], [aut_med], height=bh_r, facecolor=M_TERRA, edgecolor="none", zorder=4)
     ax_r.text(aut_act + 2.8, y_bot + 0.14, f"{aut_act:.1f}%", ha="left", va="center", fontsize=6.7, color="#000000", zorder=6)
     ax_r.text(aut_med + 2.8, y_bot - 0.14, f"{aut_med:.1f}%", ha="left", va="center", fontsize=6.7, fontweight="bold", color="#000000", zorder=6)
     ax_r.text(0.0, y_bot + 0.43, "Automation", ha="left", va="bottom", fontsize=6.9, fontweight="bold", color="#000000")
@@ -380,7 +382,7 @@ def build_fig0_teaser():
     for mkey, lab, col, mk, sz, dx, dy, ha, is_b in plot_specs:
         lx = float(g.loc[mkey, "mean_leak"])
         ry = float(g.loc[mkey, "mean_logo"])
-        ax2.scatter([lx], [ry], s=sz, marker=mk, facecolor=col, edgecolor="#000000", linewidth=0.58, zorder=5 if is_b else 4)
+        ax2.scatter([lx], [ry], s=sz, marker=mk, facecolor=col, edgecolor="#000000", linewidth=ICON_LW, zorder=5 if is_b else 4)
         ax2.text(lx + dx, ry + dy, lab, ha=ha, va="center",
                  fontsize=6.2 if not is_b else 6.5, fontweight="bold" if is_b else "normal", color="#000000", zorder=6)
 
@@ -513,12 +515,12 @@ def build_fig2_generational_ot(r13: dict):
 
     x = np.arange(len(models))
     w = 0.25
-    b1 = ax1.bar(x - w, js_27, width=w, color=M_NAVY, edgecolor="#000000", linewidth=0.55, label=r"$d_{JS}$ (independent)")
-    b2 = ax1.bar(x, w1c_27, width=w, color=M_TEAL, edgecolor="#000000", linewidth=0.55, label=r"$W_1^{\mathrm{corr}}$ (co-occurrence OT)")
-    b3 = ax1.bar(x + w, w1n_27, width=w, color=M_OCHRE, edgecolor="#000000", linewidth=0.55, label=r"$W_1^{\mathrm{nest}}$ (nested-RCA OT)")
-    # High-contrast diamond marker with crisp white fill & dark border
-    ax1.scatter(x - w, js_30, marker="D", s=28, color="white", edgecolor="#000000", linewidth=1.0, zorder=6, label=r"O*NET 30.3 P90 ($\diamond$)")
-    ax1.scatter(x, w1c_30, marker="D", s=28, color="white", edgecolor="#000000", linewidth=1.0, zorder=6)
+    b1 = ax1.bar(x - w, js_27, width=w, color=M_NAVY, edgecolor="none", label=r"$d_{JS}$ (independent)")
+    b2 = ax1.bar(x, w1c_27, width=w, color=M_TEAL, edgecolor="none", label=r"$W_1^{\mathrm{corr}}$ (co-occurrence OT)")
+    b3 = ax1.bar(x + w, w1n_27, width=w, color=M_OCHRE, edgecolor="none", label=r"$W_1^{\mathrm{nest}}$ (nested-RCA OT)")
+    # High-contrast diamond marker with crisp white fill & ultra-fine dark hairline border
+    ax1.scatter(x - w, js_30, marker="D", s=28, color="white", edgecolor="#000000", linewidth=HOLLOW_LW, zorder=6, label=r"O*NET 30.3 P90 ($\diamond$)")
+    ax1.scatter(x, w1c_30, marker="D", s=28, color="white", edgecolor="#000000", linewidth=HOLLOW_LW, zorder=6)
 
     for idx_b, (bars, d_list) in enumerate([(b1, js_30), (b2, w1c_30), (b3, [0, 0, 0])]):
         for j, bar in enumerate(bars):
@@ -667,8 +669,8 @@ def build_fig3_zoom_and_qualitative_sota():
 
     ax2.axhspan(0.55, 2.45, color=TINT_NAVY, alpha=0.75, zorder=0)
     ax2.text(0.538, 1.15, "Iso-Exposure Pair*\n($\\Delta Z=0.004$)", ha="right", va="center",
-             fontsize=6.4, fontweight="bold", color="#000000",
-             bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=M_NAVY, lw=0.65))
+             fontsize=6.4, fontweight="bold", color="#000000", linespacing=1.22,
+             bbox=dict(boxstyle="round,pad=0.30", fc="white", ec=M_NAVY, lw=0.55))
 
     for i, (soc, lab) in enumerate(showcase):
         yp = y_pos[i]
@@ -679,17 +681,17 @@ def build_fig3_zoom_and_qualitative_sota():
         p_xgb = row["pred_XGB_MI"]
         p_mlp = row["pred_MLP_MI"]
 
-        ax2.barh(yp, gt, height=0.44, color="#E6EBF1", edgecolor="#000000", linewidth=0.55, zorder=1,
+        ax2.barh(yp, gt, height=0.44, color="#D5DFE9", edgecolor="none", zorder=1,
                  label="Ground Truth (MSFT '25)" if i == 0 else None)
-        ax2.scatter([gt], [yp], s=36, marker="D", facecolor="#000000", edgecolor="#000000", zorder=5)
+        ax2.scatter([gt], [yp], s=36, marker="D", facecolor="#111111", edgecolor="none", zorder=5)
 
-        ax2.scatter([p_b2], [yp + 0.14], s=28, marker="o", facecolor=M_SLATE, edgecolor="#000000", linewidth=0.50, zorder=4,
+        ax2.scatter([p_b2], [yp + 0.14], s=28, marker="o", facecolor=M_SLATE, edgecolor="#000000", linewidth=ICON_LW, zorder=4,
                     label="LLM-AIOE (B2)" if i == 0 else None)
-        ax2.scatter([p_xgb], [yp - 0.14], s=32, marker="^", facecolor=M_OCHRE, edgecolor="#000000", linewidth=0.50, zorder=4,
+        ax2.scatter([p_xgb], [yp - 0.14], s=32, marker="^", facecolor=M_OCHRE, edgecolor="#000000", linewidth=ICON_LW, zorder=4,
                     label="XGBoost (T2)" if i == 0 else None)
-        ax2.scatter([p_mlp], [yp - 0.02], s=30, marker="s", facecolor=M_TERRA, edgecolor="#000000", linewidth=0.50, zorder=4,
+        ax2.scatter([p_mlp], [yp - 0.02], s=30, marker="s", facecolor=M_TERRA, edgecolor="#000000", linewidth=ICON_LW, zorder=4,
                     label="PyTorch MLP (T2)" if i == 0 else None)
-        ax2.scatter([p_m1], [yp + 0.02], s=92, marker="*", facecolor=M_TEAL, edgecolor="#000000", linewidth=0.55, zorder=7,
+        ax2.scatter([p_m1], [yp + 0.02], s=92, marker="*", facecolor=M_TEAL, edgecolor="#000000", linewidth=ICON_LW, zorder=7,
                     label="M1: 52D+MI Ridge" if i == 0 else None)
 
         if soc == "41-9041":
@@ -753,8 +755,8 @@ def build_fig4_flagship_balance_sheets():
         chosen = neg_top[::-1] + pos_top[::-1]
         y = np.arange(len(chosen))
         h = 0.36
-        ax.barh(y + h / 2, [va[k] for k in chosen], height=h, color=M_NAVY, edgecolor="#000000", linewidth=0.52, label=la)
-        ax.barh(y - h / 2, [vb[k] for k in chosen], height=h, color=M_TERRA, edgecolor="#000000", linewidth=0.52, label=lb)
+        ax.barh(y + h / 2, [va[k] for k in chosen], height=h, color=M_NAVY, edgecolor="none", label=la)
+        ax.barh(y - h / 2, [vb[k] for k in chosen], height=h, color=M_TERRA, edgecolor="none", label=lb)
         ax.axvline(0.0, color="#000000", linewidth=0.72)
         ax.axhline(4.5, color="#888888", linestyle="--", linewidth=0.68)
         ax.text(0.03, 0.94, "Amplifying (+)", transform=ax.transAxes, fontsize=7.4, fontweight="bold", color="#000000")
@@ -800,10 +802,10 @@ def build_fig5_youth_transmission():
     x = np.arange(4)
     w = 0.34
     q_cols = [M_TEAL, "#7FB5A8", "#D49282", M_TERRA]
-    ax1.bar(x - w / 2, y_means, width=w, yerr=y_cis, color=q_cols, edgecolor="#000000", linewidth=0.58,
-            capsize=2.6, error_kw={"elinewidth": 0.85, "ecolor": "#000000"}, label="Youth (18-25) Emp. Growth")
-    ax1.bar(x + w / 2, w_means, width=w, yerr=w_cis, color="#D8E3EE", edgecolor="#000000", linewidth=0.58, hatch="..",
-            capsize=2.6, error_kw={"elinewidth": 0.85, "ecolor": "#000000"}, label="Incumbent Real Wage Growth")
+    ax1.bar(x - w / 2, y_means, width=w, yerr=y_cis, color=q_cols, edgecolor="none",
+            capsize=2.4, error_kw={"elinewidth": 0.72, "ecolor": "#222222"}, label="Youth (18-25) Emp. Growth")
+    ax1.bar(x + w / 2, w_means, width=w, yerr=w_cis, color="#C3D2E2", edgecolor="none",
+            capsize=2.4, error_kw={"elinewidth": 0.72, "ecolor": "#222222"}, label="Incumbent Real Wage Growth")
     ax1.axhline(0.0, color="#000000", linewidth=0.72)
 
     for i, (ym, yc) in enumerate(zip(y_means, y_cis)):
@@ -895,7 +897,7 @@ def build_fig6_logo_and_turnover(r13: dict):
     ]
     y = np.arange(len(bars_data))[::-1]
     vals = [b[1] for b in bars_data]
-    ax1.barh(y, vals, height=0.62, color=[b[3] for b in bars_data], edgecolor="#000000", linewidth=0.52)
+    ax1.barh(y, vals, height=0.62, color=[b[3] for b in bars_data], edgecolor="none")
     ax1.axvline(0.0, color="#000000", linewidth=0.72)
     for yp, (_, v, pstr, _) in zip(y, bars_data):
         ax1.text(v - 0.14, yp, f"{v:.2f}%", ha="right", va="center", fontsize=7.1, fontweight="bold", color="#000000")
@@ -919,10 +921,10 @@ def build_fig6_logo_and_turnover(r13: dict):
 
     x = np.arange(3)
     w = 0.19
-    ax2.bar(x - 1.5 * w, z_27, width=w, color="#D8E3EE", edgecolor="#000000", linewidth=0.52, label=r"Scalar $Z_o$ (24.3$\to$27.1)")
-    ax2.bar(x - 0.5 * w, n_27, width=w, color=M_NAVY, edgecolor="#000000", linewidth=0.52, label=r"$N_o^{\mathrm{eff}}$ (24.3$\to$27.1)")
-    ax2.bar(x + 0.5 * w, z_30, width=w, color="#EDF2F7", edgecolor="#000000", linewidth=0.52, hatch="///", label=r"Scalar $Z_o$ (24.3$\to$30.3)")
-    ax2.bar(x + 1.5 * w, n_30, width=w, color=M_TEAL, edgecolor="#000000", linewidth=0.52, label=r"$N_o^{\mathrm{eff}}$ (24.3$\to$30.3)")
+    ax2.bar(x - 1.5 * w, z_27, width=w, color="#C4D3E3", edgecolor="none", label=r"Scalar $Z_o$ (24.3$\to$27.1)")
+    ax2.bar(x - 0.5 * w, n_27, width=w, color=M_NAVY, edgecolor="none", label=r"$N_o^{\mathrm{eff}}$ (24.3$\to$27.1)")
+    ax2.bar(x + 0.5 * w, z_30, width=w, color="#B4D6CD", edgecolor="none", label=r"Scalar $Z_o$ (24.3$\to$30.3)")
+    ax2.bar(x + 1.5 * w, n_30, width=w, color=M_TEAL, edgecolor="none", label=r"$N_o^{\mathrm{eff}}$ (24.3$\to$30.3)")
 
     for i in range(3):
         ax2.text(x[i] - 0.5 * w, n_27[i] + 0.45, f"{n_27[i]/z_27[i]:.1f}x", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#000000")
@@ -980,8 +982,8 @@ def build_fig7_sota_and_placebo():
         is_hi_leak = lk >= 0.10
         line_c = M_TERRA if is_hi_leak else (M_TEAL if mkey.startswith(("M1.", "M2.")) else "#8C9AA8")
         ax1.plot([rL, r5], [yp, yp], color=line_c, linewidth=1.30 if (is_hi_leak or mkey.startswith(("M1.", "M2."))) else 1.00, zorder=2)
-        ax1.scatter([r5], [yp], s=28, facecolor="white", edgecolor="#000000", linewidth=0.75, zorder=4)
-        ax1.scatter([rL], [yp], s=36, facecolor=col, edgecolor="#000000", linewidth=0.62, zorder=5)
+        ax1.scatter([r5], [yp], s=28, facecolor="white", edgecolor="#000000", linewidth=HOLLOW_LW, zorder=4)
+        ax1.scatter([rL], [yp], s=36, facecolor=col, edgecolor="#000000", linewidth=ICON_LW, zorder=5)
         ax1.text(rL - 0.008, yp, f"{rL:.3f}", ha="right", va="center", fontsize=6.5,
                  fontweight="bold" if mkey.startswith(("M1.", "M2.", "B4.")) else "normal", color="#000000")
         ax1.text(r5 + 0.007, yp, f"(+{lk:.3f})", ha="left", va="center", fontsize=6.3,
@@ -995,8 +997,8 @@ def build_fig7_sota_and_placebo():
     ax1.set_xlabel(r"Out-of-Sample $R^2$ on Microsoft Copilot 2025 ($N=660$)")
     ax1.set_title(r"(a) Fair Dual-CV & Positive Taxonomic Leakage ($+\Delta_{\mathrm{leak}}$)", fontweight="bold", loc="center", pad=6, color="#000000")
     leg_el = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="#000000", markeredgewidth=0.75, markersize=5.2, label=r"5-Fold Random CV $R^2$"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=M_TEAL, markeredgecolor="#000000", markeredgewidth=0.62, markersize=5.6, label=r"22-Fold LOGO CV $R^2$ (Zero Leak)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="#000000", markeredgewidth=HOLLOW_LW, markersize=5.2, label=r"5-Fold Random CV $R^2$"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=M_TEAL, markeredgecolor="#000000", markeredgewidth=ICON_LW, markersize=5.6, label=r"22-Fold LOGO CV $R^2$ (Zero Leak)"),
     ]
     ax1.legend(handles=leg_el, loc="upper center", bbox_to_anchor=(0.48, -0.17), frameon=True, facecolor="white",
                edgecolor="#CCCCCC", fontsize=6.9, ncol=2)
