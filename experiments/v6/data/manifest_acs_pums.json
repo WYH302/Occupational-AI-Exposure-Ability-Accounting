@@ -1,0 +1,20 @@
+[
+  {
+    "year": 2019,
+    "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2019/1-Year/csv_pus.zip",
+    "bytes": 567851237,
+    "sha256": "18e4ece4cc24781c01e8046c2d5afbabeb1f15452ddec43f60fdf3b1f6e67b92"
+  },
+  {
+    "year": 2022,
+    "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2022/1-Year/csv_pus.zip",
+    "bytes": 591122084,
+    "sha256": "687a97773d0fdfec6c624ea6bf48466f12059d3ee80283a2ad8604ea7a66231e"
+  },
+  {
+    "year": 2024,
+    "url": "https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pus.zip",
+    "bytes": 602847146,
+    "sha256": "afdc6d90c6e2f0bab365ed32d95ba4c4d8ac651162f46ac7861295b2dc469894"
+  }
+]

@@ -5,3 +5,9 @@ __pycache__/
 demo_output/
 analysis/reproduced/
 .DS_Store
+experiments/v6/data/raw/
+experiments/v6/data/processed/
+*.aux
+*.log
+*.out
+*.blg

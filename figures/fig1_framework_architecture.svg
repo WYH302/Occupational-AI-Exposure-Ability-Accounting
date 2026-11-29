@@ -1,0 +1,463 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 11 1637 924" width="1637" height="924">
+<defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #111111; }
+    .hdr  { font-size: 22px; font-weight: 700; letter-spacing: 0.2px; }
+    .bdg  { font-size: 20px; font-weight: 700; fill: #ffffff; }
+    .b    { font-weight: 700; }
+    .s    { font-size: 15px; }
+    .m    { font-size: 16.5px; }
+    .lg   { font-size: 18px; }
+    .math { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .mathn{ font-family: Georgia, "Times New Roman", serif; font-style: normal; }
+    .r    { fill: #b01e1e; }
+    .bl   { fill: #224b7a; }
+    .dk   { fill: #111111; }
+    .panel{ fill: #ffffff; stroke: #111111; stroke-width: 2.0; }
+    .box  { fill: #ffffff; stroke: #111111; stroke-width: 1.5; }
+    .soft { fill: #f4f4f4; stroke: none; }
+    .pink { fill: #fde6e6; stroke: none; }
+    .blue { fill: #e1edf9; stroke: none; }
+    .gray { fill: #ebebeb; stroke: none; }
+    .line { fill: none; stroke: #111111; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .divl { fill: none; stroke: #444444; stroke-width: 1.3; }
+    .arr  { fill: none; stroke: #111111; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#ah); }
+  </style>
+  <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8.5" refY="5" orient="auto">
+    <path d="M0,1 L9,5 L0,9 Z" fill="#111111"/>
+  </marker>
+</defs>
+
+<!-- Pure white background -->
+<rect x="0" y="0" width="1665" height="941" fill="#ffffff"/>
+
+<!-- ==================== STAGE 1 ==================== -->
+<rect x="15" y="12" width="1635" height="202" rx="11" class="panel"/>
+<rect x="29" y="21" width="106" height="31" rx="7" fill="#111111"/>
+<text x="82" y="43" text-anchor="middle" class="bdg" style="fill:#ffffff">Stage 1</text>
+<text x="148" y="44" class="hdr">INPUTS AND SIMPLEX CONSTRUCTION</text>
+
+<!-- O*NET box -->
+<rect x="30" y="62" width="248" height="140" rx="9" class="soft"/>
+<text x="45" y="89" class="b" font-size="20">O*NET</text>
+<path d="M52 103 h24 l5 5 v18 h-29 z M52 108 l5-5 h13 l6 5 M62 126 v38 h16 M79 156 h24 l5 5 v18 h-29 z M79 161 l5-5 h13 l6 5" class="line"/>
+<text x="103" y="120" class="b" font-size="19">774</text>
+<text x="142" y="120" font-size="17">six-digit</text>
+<text x="103" y="142" font-size="17">SOC occupations</text>
+<text x="119" y="168" font-size="16">nested</text>
+<text x="119" y="188" font-size="16">sub-occupations <tspan class="math">d</tspan></text>
+
+<path d="M291 70 v126" class="divl"/>
+
+<!-- 52 abilities + Three waves -->
+<rect x="304" y="65" width="188" height="58" rx="9" class="soft"/>
+<!-- Pure vector gear icon -->
+<g transform="translate(332,94)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round">
+  <circle cx="0" cy="0" r="6"/>
+  <path d="M-3,-14 L3,-14 L4,-10 L8,-8 L11,-11 L15,-7 L12,-3 L13,1 L16,3 L14,8 L10,8 L8,11 L10,15 L5,17 L2,13 L-2,13 L-5,17 L-10,15 L-8,11 L-10,8 L-14,8 L-16,3 L-13,1 L-12,-3 L-15,-7 L-11,-11 L-8,-8 L-4,-10 Z" transform="scale(0.88)"/>
+</g>
+<text x="362" y="100" class="b" font-size="17.5">52 abilities</text>
+
+<rect x="304" y="133" width="188" height="66" rx="9" class="soft"/>
+<rect x="316" y="150" width="32" height="30" rx="4" class="box"/>
+<path d="M322 146 v8 M332 146 v8 M342 146 v8 M316 159 h32 M322 166 h4 M330 166 h4 M338 166 h4 M322 173 h4 M330 173 h4 M338 173 h4" class="line"/>
+<text x="358" y="163" class="b" font-size="16">Three waves</text>
+<text x="358" y="184" font-size="15.5">(24.3, 27.1, 30.3)</text>
+
+<path d="M505 70 v126" class="divl"/>
+
+<!-- IM & LV ratings -> Multiply -> Normalize -> Ability simplex vector -->
+<rect x="520" y="61" width="132" height="66" rx="7" class="box"/>
+<text x="586" y="84" text-anchor="middle" class="b" font-size="16.5">IM rating</text>
+<text x="586" y="110" text-anchor="middle" class="math" font-size="17">(<tspan class="math">IM</tspan><tspan class="math" dy="4" font-size="12">doa</tspan><tspan class="mathn" dy="-4"> / 5)</tspan></text>
+
+<rect x="520" y="137" width="132" height="66" rx="7" class="box"/>
+<text x="586" y="160" text-anchor="middle" class="b" font-size="16.5">LV rating</text>
+<text x="586" y="186" text-anchor="middle" class="math" font-size="17">(<tspan class="math">LV</tspan><tspan class="math" dy="4" font-size="12">doa</tspan><tspan class="mathn" dy="-4"> / 7)</tspan></text>
+
+<!-- Clean connectors into x circle -->
+<path d="M652 94 h56 v15" class="arr"/>
+<path d="M652 170 h56 v-15" class="arr"/>
+<circle cx="708" cy="132" r="22" class="box"/>
+<path d="M700 124 L716 140 M716 124 L700 140" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+
+<path d="M730 132 h42" class="arr"/>
+
+<rect x="774" y="96" width="144" height="72" rx="7" class="box"/>
+<text x="846" y="124" text-anchor="middle" class="b" font-size="16.5">Normalization</text>
+<text x="846" y="149" text-anchor="middle" font-size="15.5">(to sum to 1)</text>
+
+<path d="M918 132 h34" class="arr"/>
+
+<rect x="954" y="96" width="234" height="72" rx="8" class="pink"/>
+<text x="1071" y="122" text-anchor="middle" class="b" font-size="18">Ability simplex vector</text>
+<text x="1071" y="152" text-anchor="middle" class="math r b" font-size="21">v<tspan dy="4" font-size="13.5" font-weight="400">o</tspan><tspan class="mathn" dy="-4" font-weight="400"> &#8712; &#916;</tspan><tspan class="mathn" dy="4" font-size="13.5" font-weight="400">51</tspan></text>
+
+<path d="M1204 70 v126 M1382 70 v126" class="divl"/>
+
+<!-- Simplex triangle -->
+<path d="M1240 166 L1295 75 L1350 166 Z" fill="none" stroke="#111111" stroke-width="1.8"/>
+<circle cx="1240" cy="166" r="4.8" fill="#111111"/>
+<circle cx="1295" cy="75" r="4.8" fill="#111111"/>
+<circle cx="1350" cy="166" r="4.8" fill="#111111"/>
+<circle cx="1278" cy="129" r="4.2" fill="#d94e4e"/>
+<circle cx="1303" cy="112" r="4.2" fill="#d94e4e"/>
+<circle cx="1312" cy="144" r="4.2" fill="#d94e4e"/>
+<circle cx="1295" cy="166" r="4.2" fill="#d94e4e"/>
+<text x="1295" y="196" text-anchor="middle" class="mathn" font-size="18">&#916;<tspan dy="4" font-size="12.5">51</tspan></text>
+
+<!-- Example profiles -->
+<text x="1402" y="84" class="b" font-size="18">Example profiles (<tspan class="math r b">v</tspan><tspan class="math r" dy="4" font-size="12.5">o</tspan><tspan dy="-4">)</tspan></text>
+<text x="1405" y="121" class="math" font-size="19">o<tspan class="mathn" dy="4" font-size="13">1</tspan></text>
+<rect x="1442" y="103" width="186" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<rect x="1444" y="105" width="98" height="16" fill="#df6b6b"/>
+
+<text x="1405" y="154" class="math" font-size="19">o<tspan class="mathn" dy="4" font-size="13">2</tspan></text>
+<rect x="1442" y="136" width="186" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<rect x="1444" y="138" width="74" height="16" fill="#df6b6b"/>
+
+<text x="1405" y="187" class="math" font-size="19">o<tspan class="mathn" dy="4" font-size="13">3</tspan></text>
+<rect x="1442" y="169" width="186" height="20" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<rect x="1444" y="171" width="36" height="16" fill="#df6b6b"/>
+
+<!-- Stage 1 -> Stage 2 down arrow -->
+<path d="M823 214 h19 v10 h7 l-16.5 15 l-16.5 -15 h7 z" fill="#111111"/>
+
+<!-- ==================== STAGE 2 ==================== -->
+<rect x="15" y="239" width="1635" height="218" rx="11" class="panel"/>
+<rect x="29" y="248" width="106" height="31" rx="7" fill="#111111"/>
+<text x="82" y="270" text-anchor="middle" class="bdg" style="fill:#ffffff">Stage 2</text>
+<text x="148" y="271" class="hdr">SSA: SIGNED SIMPLEX ACCOUNTING</text>
+
+<!-- AI regimes r -->
+<text x="42" y="306" class="b" font-size="17.5">AI regimes <tspan class="math">r</tspan></text>
+<rect x="42" y="318" width="128" height="38" rx="6" class="box"/>
+<path d="M62 332 h22 v10 h-22 z M66 329 q7-7 14 0 M73 325 v-4 M59 336 h-4 M87 336 h4" class="line"/>
+<text x="114" y="343" class="b" font-size="17.5">ML</text>
+
+<rect x="42" y="363" width="128" height="38" rx="6" class="box"/>
+<path d="M60 375 q12-12 24 0 v13 h-24 z M66 381 h2 M72 381 h2 M78 381 h2" class="line"/>
+<text x="114" y="388" class="b" font-size="17.5">LLM</text>
+
+<rect x="42" y="408" width="128" height="36" rx="6" class="box"/>
+<circle cx="72" cy="418" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="60" cy="434" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<circle cx="84" cy="434" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<path d="M69 422 l-6 8 M75 422 l6 8 M65 434 h14" class="line"/>
+<text x="114" y="432" class="b" font-size="17.5">IG</text>
+
+<!-- Clean orthogonal collector bracket -->
+<path d="M170 337 h14 v89 h-14 M184 382 h42" class="line"/>
+<path d="M204 382 h22" class="arr"/>
+
+<!-- Relatedness matrix & Binary regime vector -->
+<rect x="228" y="308" width="194" height="58" rx="7" class="box"/>
+<text x="325" y="331" text-anchor="middle" font-size="16">Relatedness matrix</text>
+<text x="325" y="355" text-anchor="middle" class="math b" font-size="17.5">M<tspan class="mathn" font-weight="400"> &#8712; &#8477;</tspan><tspan class="mathn" dy="-5" font-size="12" font-weight="400">10&#215;52</tspan></text>
+
+<rect x="228" y="378" width="194" height="59" rx="7" class="box"/>
+<text x="325" y="401" text-anchor="middle" font-size="16">Binary regime vector</text>
+<text x="325" y="425" text-anchor="middle" class="math b" font-size="17.5">b<tspan class="mathn" dy="-5" font-size="12" font-weight="400">(<tspan class="math">r</tspan>)</tspan><tspan class="mathn" dy="5" font-weight="400"> &#8712; {0, 1}</tspan><tspan class="mathn" dy="-5" font-size="12" font-weight="400">10</tspan></text>
+
+<!-- Converging arrows to alpha(r) -->
+<path d="M422 337 h18 v36 M422 407 h18 v-34 M440 373 h26" class="line"/>
+<path d="M446 373 h20" class="arr"/>
+
+<!-- alpha^(r) = M^T b^(r) -->
+<rect x="468" y="343" width="166" height="60" rx="8" class="pink"/>
+<text x="551" y="380" text-anchor="middle" class="math r b" font-size="19">&#945;<tspan class="mathn" dy="-6" font-size="12.5" font-weight="400">(<tspan class="math">r</tspan>)</tspan><tspan class="mathn" dy="6" font-weight="400"> = </tspan>M<tspan class="mathn" dy="-6" font-size="12.5" font-weight="400">T</tspan><tspan dy="6">b</tspan><tspan class="mathn" dy="-6" font-size="12.5" font-weight="400">(<tspan class="math">r</tspan>)</tspan></text>
+
+<path d="M634 373 h22" class="arr"/>
+
+<!-- Standardized scalar exposure Z_o with FULL denominator sigma_R -->
+<rect x="658" y="330" width="174" height="86" rx="8" class="pink"/>
+<text x="745" y="352" text-anchor="middle" class="math r" font-size="16">Z<tspan dy="3" font-size="11.5">o</tspan><tspan class="mathn" dy="-3"> =</tspan></text>
+<text x="745" y="375" text-anchor="middle" class="math r" font-size="17.5"><tspan class="b">v</tspan><tspan dy="4" font-size="11.5">o</tspan><tspan class="mathn" dy="-9" font-size="11">T</tspan><tspan dy="5" class="b">&#945;</tspan><tspan class="mathn"> &#8722; &#956;</tspan><tspan class="math" dy="3" font-size="11.5">R</tspan></text>
+<line x1="690" y1="383" x2="800" y2="383" stroke="#b01e1e" stroke-width="1.5"/>
+<text x="745" y="403" text-anchor="middle" class="math r" font-size="17.5">&#963;<tspan dy="3" font-size="11.5">R</tspan></text>
+
+<path d="M832 373 h24" class="arr"/>
+
+<!-- Signed ledger box (explicitly showing C_oa definition + P_o, N_o, T_o + 10 subdomains) -->
+<rect x="858" y="266" width="626" height="181" rx="8" class="box"/>
+<text x="870" y="291" class="b" font-size="17">Signed ledger</text>
+<text x="992" y="291" font-size="15.5">(52 abilities:</text>
+<text x="1086" y="291" class="math r" font-size="16.5">C<tspan dy="3" font-size="11.5">oa</tspan><tspan class="mathn" dy="-3"> = </tspan>v<tspan dy="3" font-size="11.5">oa</tspan><tspan class="mathn" dy="-3">(&#945;</tspan><tspan dy="3" font-size="11.5">a</tspan><tspan class="mathn" dy="-3"> &#8722; &#956;</tspan><tspan dy="3" font-size="11.5">R</tspan><tspan class="mathn" dy="-3">) / &#963;</tspan><tspan dy="3" font-size="11.5">R</tspan><tspan class="mathn" dy="-3" fill="#111111">)</tspan></text>
+
+<!-- Row 1: Amplifying mass -->
+<rect x="872" y="305" width="400" height="40" rx="7" class="box"/>
+<rect x="880" y="311" width="154" height="28" rx="5" class="pink"/>
+<text x="957" y="330" text-anchor="middle" class="b r" font-size="16">Amplifying mass</text>
+<text x="1050" y="331" class="math r" font-size="17.5">P<tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-3.5"> = &#8721;</tspan><tspan dy="4" font-size="11.5">a</tspan><tspan class="mathn" dy="-4"> [</tspan>C<tspan dy="3.5" font-size="12">oa</tspan><tspan class="mathn" dy="-3.5">]</tspan><tspan class="mathn" dy="4" font-size="12">+</tspan></text>
+
+<!-- Row 2: Buffering mass -->
+<rect x="872" y="351" width="400" height="40" rx="7" class="box"/>
+<rect x="880" y="357" width="154" height="28" rx="5" class="blue"/>
+<text x="957" y="376" text-anchor="middle" class="b bl" font-size="16">Buffering mass</text>
+<text x="1050" y="377" class="math bl" font-size="17.5">N<tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-3.5"> = &#8721;</tspan><tspan dy="4" font-size="11.5">a</tspan><tspan class="mathn" dy="-4"> [&#8722;</tspan>C<tspan dy="3.5" font-size="12">oa</tspan><tspan class="mathn" dy="-3.5">]</tspan><tspan class="mathn" dy="4" font-size="12">+</tspan></text>
+
+<!-- Row 3: Gross offsetting volume T_o -->
+<rect x="872" y="397" width="400" height="40" rx="7" class="box"/>
+<rect x="880" y="403" width="154" height="28" rx="5" class="gray"/>
+<text x="957" y="422" text-anchor="middle" class="b" font-size="16">Gross volume</text>
+<text x="1050" y="423" class="math" font-size="17">T<tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-3.5"> = </tspan>P<tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-3.5"> + </tspan>N<tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-3.5"> = &#8721;</tspan><tspan dy="4" font-size="11.5">a</tspan><tspan class="mathn" dy="-4"> |</tspan>C<tspan dy="3.5" font-size="12">oa</tspan><tspan class="mathn" dy="-3.5">|</tspan></text>
+
+<!-- 10 Subdomains column -->
+<text x="1378" y="317" text-anchor="middle" class="math" font-size="16">C<tspan dy="3.5" font-size="11.5">o</tspan><tspan class="mathn" dy="-8" font-size="11.5">(<tspan class="math">g</tspan>)</tspan><tspan class="mathn" dy="4.5"> (</tspan>g<tspan class="mathn"> = 1,&#8230;,10)</tspan></text>
+<path d="M1298 328 q-7 0 -7 7 v91 q0 7 -7 7 M1458 328 q7 0 7 7 v91 q0 7 7 7" class="line"/>
+<rect x="1312" y="328" width="132" height="24" rx="6" class="box"/>
+<text x="1378" y="345" text-anchor="middle" class="math" font-size="15.5">g<tspan class="mathn" dy="3" font-size="11">1</tspan><tspan class="mathn" dy="-3">  (Verbal)</tspan></text>
+<rect x="1312" y="357" width="132" height="24" rx="6" class="box"/>
+<text x="1378" y="374" text-anchor="middle" class="math" font-size="15.5">g<tspan class="mathn" dy="3" font-size="11">2</tspan><tspan class="mathn" dy="-3">  (Reason.)</tspan></text>
+<circle cx="1378" cy="390" r="1.6" fill="#111111"/><circle cx="1378" cy="396" r="1.6" fill="#111111"/><circle cx="1378" cy="402" r="1.6" fill="#111111"/>
+<rect x="1312" y="408" width="132" height="24" rx="6" class="box"/>
+<text x="1378" y="425" text-anchor="middle" class="math" font-size="15.5">g<tspan class="mathn" dy="3" font-size="11">10</tspan><tspan class="mathn" dy="-3"> (Sensory)</tspan></text>
+
+<!-- Final balance sheet output -->
+<path d="M1484 373 h18" class="arr"/>
+<rect x="1504" y="312" width="134" height="122" rx="8" class="pink"/>
+<text x="1571" y="345" text-anchor="middle" class="math r" font-size="19.5">Z<tspan dy="3.5" font-size="12.5">o</tspan><tspan class="mathn" dy="-3.5"> = </tspan>P<tspan dy="3.5" font-size="12.5">o</tspan><tspan class="mathn" dy="-3.5"> &#8722; </tspan>N<tspan dy="3.5" font-size="12.5">o</tspan></text>
+<text x="1571" y="387" text-anchor="middle" class="math r" font-size="19.5"><tspan class="mathn">= &#8721;</tspan><tspan dy="4" font-size="12">g</tspan><tspan dy="-4"> C</tspan><tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-8.5" font-size="12">(<tspan class="math">g</tspan>)</tspan></text>
+<text x="1571" y="418" text-anchor="middle" class="r" font-size="13.5">(exact <tspan class="math r">O</tspan>(<tspan class="math r">nK</tspan>))</text>
+
+<!-- Stage 2 -> Stage 3 down arrow -->
+<path d="M823 457 h19 v10 h7 l-16.5 15 l-16.5 -15 h7 z" fill="#111111"/>
+
+<!-- ==================== STAGE 3 ==================== -->
+<rect x="15" y="482" width="1635" height="184" rx="11" class="panel"/>
+<rect x="29" y="491" width="106" height="31" rx="7" fill="#111111"/>
+<text x="82" y="513" text-anchor="middle" class="bdg" style="fill:#ffffff">Stage 3</text>
+<text x="148" y="514" class="hdr">GRT: EXACT GEODESIC TRANSPORT</text>
+
+<!-- Histograms q_o (red) and q_k (blue) -->
+<text x="41" y="569" class="math b" font-size="20">q<tspan dy="4" font-size="13" font-weight="400">o</tspan></text>
+<text x="41" y="627" class="math b" font-size="20">q<tspan dy="4" font-size="13" font-weight="400">k</tspan></text>
+<line x1="72" y1="581" x2="236" y2="581" stroke="#111111" stroke-width="1.6"/>
+<line x1="72" y1="639" x2="236" y2="639" stroke="#111111" stroke-width="1.6"/>
+<g fill="#df5b5b" stroke="#b01e1e" stroke-width="1">
+  <rect x="78" y="564" width="10" height="17"/><rect x="91" y="552" width="10" height="29"/><rect x="104" y="539" width="10" height="42"/>
+  <rect x="117" y="558" width="10" height="23"/><rect x="130" y="547" width="10" height="34"/><rect x="143" y="569" width="10" height="12"/>
+  <rect x="156" y="550" width="10" height="31"/><rect x="169" y="572" width="10" height="9"/><rect x="182" y="560" width="10" height="21"/>
+  <rect x="195" y="567" width="10" height="14"/><rect x="208" y="563" width="10" height="18"/>
+</g>
+<g fill="#75a3d4" stroke="#224b7a" stroke-width="1">
+  <rect x="78" y="629" width="10" height="10"/><rect x="91" y="620" width="10" height="19"/><rect x="104" y="626" width="10" height="13"/>
+  <rect x="117" y="610" width="10" height="29"/><rect x="130" y="602" width="10" height="37"/><rect x="143" y="592" width="10" height="47"/>
+  <rect x="156" y="613" width="10" height="26"/><rect x="169" y="621" width="10" height="18"/><rect x="182" y="628" width="10" height="11"/>
+  <rect x="195" y="620" width="10" height="19"/><rect x="208" y="608" width="10" height="31"/>
+</g>
+<path d="M250 534 v116 M250 592 h26" class="line"/>
+<path d="M256 592 h20" class="arr"/>
+
+<!-- Remove shared mass -->
+<rect x="278" y="532" width="206" height="120" rx="7" class="box"/>
+<text x="381" y="554" text-anchor="middle" class="b" font-size="15.5">Remove shared mass</text>
+<text x="381" y="577" text-anchor="middle" class="math" font-size="17">r<tspan dy="3" font-size="11.5">a</tspan><tspan class="mathn" dy="-3"> = min(</tspan>q<tspan dy="3" font-size="11.5">oa</tspan><tspan class="mathn" dy="-3">, </tspan>q<tspan dy="3" font-size="11.5">ka</tspan><tspan class="mathn" dy="-3">)</tspan></text>
+<rect x="332" y="586" width="98" height="26" rx="5" class="gray"/>
+<text x="381" y="604" text-anchor="middle" font-size="14.5">(zero cost)</text>
+<!-- Mini shared-mass gray histogram -->
+<line x1="302" y1="642" x2="460" y2="642" stroke="#777777" stroke-width="1.3"/>
+<g fill="#bdbdbd" stroke="#888888" stroke-width="0.8">
+  <rect x="308" y="633" width="9" height="9"/><rect x="321" y="625" width="9" height="17"/><rect x="334" y="630" width="9" height="12"/>
+  <rect x="347" y="623" width="9" height="19"/><rect x="360" y="620" width="9" height="22"/><rect x="373" y="631" width="9" height="11"/>
+  <rect x="386" y="624" width="9" height="18"/><rect x="399" y="633" width="9" height="9"/><rect x="412" y="631" width="9" height="11"/>
+  <rect x="425" y="629" width="9" height="13"/><rect x="438" y="625" width="9" height="17"/>
+</g>
+
+<path d="M484 592 h34" class="arr"/>
+<path d="M527 534 q-7 0 -7 7 v102 q0 7 7 7" class="line"/>
+
+<!-- Excess sources S+ and Deficit sinks S- -->
+<rect x="534" y="531" width="204" height="58" rx="8" class="pink"/>
+<text x="636" y="553" text-anchor="middle" class="b r" font-size="16">Excess sources</text>
+<text x="636" y="578" text-anchor="middle" class="math r" font-size="16.5">S<tspan class="mathn" dy="-5" font-size="12">+</tspan><tspan class="mathn" dy="5"> = {</tspan>i<tspan class="mathn"> : </tspan>q<tspan dy="3" font-size="11.5">oi</tspan><tspan class="mathn" dy="-3"> &gt; </tspan>q<tspan dy="3" font-size="11.5">ki</tspan><tspan class="mathn" dy="-3">}</tspan></text>
+
+<rect x="534" y="596" width="204" height="58" rx="8" class="blue"/>
+<text x="636" y="618" text-anchor="middle" class="b bl" font-size="16">Deficit sinks</text>
+<text x="636" y="643" text-anchor="middle" class="math bl" font-size="16.5">S<tspan class="mathn" dy="-5" font-size="12">&#8722;</tspan><tspan class="mathn" dy="5"> = {</tspan>j<tspan class="mathn"> : </tspan>q<tspan dy="3" font-size="11.5">kj</tspan><tspan class="mathn" dy="-3"> &gt; </tspan>q<tspan dy="3" font-size="11.5">oj</tspan><tspan class="mathn" dy="-3">}</tspan></text>
+
+<!-- Collector into Transport plan -->
+<path d="M738 560 h18 v65 h-18 M756 592 h26" class="line"/>
+<path d="M762 592 h20" class="arr"/>
+
+<!-- Bipartite Transport plan Pi-tilde (with clean i in S+ and j in S-) -->
+<text x="907" y="527" text-anchor="middle" class="b" font-size="16.5">Transport plan <tspan class="mathn b">&#928;</tspan></text>
+<path d="M962 511 q4 -3 8 0 q4 3 8 0" fill="none" stroke="#111111" stroke-width="1.4"/>
+
+<rect x="784" y="537" width="246" height="117" rx="7" class="box"/>
+<text x="802" y="562" class="math" font-size="16">i<tspan class="mathn"> &#8712; </tspan>S<tspan class="mathn" dy="-5" font-size="11.5">+</tspan></text>
+<text x="907" y="562" text-anchor="middle" class="mathn" font-size="16">&#928;<tspan class="math" dy="3.5" font-size="11">ij</tspan></text>
+<path d="M897 546 q3.2 -2.2 6.4 0 q3.2 2.2 6.4 0" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="968" y="562" class="math" font-size="16">j<tspan class="mathn"> &#8712; </tspan>S<tspan class="mathn" dy="-5" font-size="11.5">&#8722;</tspan></text>
+
+<circle cx="834" cy="586" r="10.5" fill="#f2b5b5" stroke="#111111" stroke-width="1.5"/>
+<circle cx="834" cy="634" r="10.5" fill="#f2b5b5" stroke="#111111" stroke-width="1.5"/>
+<circle cx="984" cy="586" r="10.5" fill="#a8c9ee" stroke="#111111" stroke-width="1.5"/>
+<circle cx="984" cy="634" r="10.5" fill="#a8c9ee" stroke="#111111" stroke-width="1.5"/>
+<circle cx="834" cy="604" r="1.5" fill="#111111"/><circle cx="834" cy="610" r="1.5" fill="#111111"/><circle cx="834" cy="616" r="1.5" fill="#111111"/>
+<circle cx="984" cy="604" r="1.5" fill="#111111"/><circle cx="984" cy="610" r="1.5" fill="#111111"/><circle cx="984" cy="616" r="1.5" fill="#111111"/>
+<path d="M845 586 L972 586" class="arr"/>
+<path d="M845 589 L972 631" class="arr"/>
+<path d="M845 631 L972 589" class="arr"/>
+<path d="M845 634 L972 634" class="arr"/>
+
+<path d="M1044 532 v122 M1380 532 v122" class="divl"/>
+
+<!-- Normalized profile + Exact W1 formula -->
+<rect x="1056" y="527" width="312" height="54" rx="8" class="pink"/>
+<text x="1212" y="551" text-anchor="middle" class="math r" font-size="17.5">q<tspan dy="3.5" font-size="12">oa</tspan><tspan class="mathn" dy="-3.5"> = |</tspan>C<tspan dy="3.5" font-size="12">oa</tspan><tspan class="mathn" dy="-3.5">| / </tspan>T<tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-3.5">,</tspan>   <tspan class="b">D</tspan><tspan class="mathn"> &#8712; {</tspan><tspan class="b">D</tspan><tspan class="mathn" dy="-5" font-size="11.5">corr</tspan><tspan class="mathn" dy="5">, </tspan><tspan class="b">D</tspan><tspan class="mathn" dy="-5" font-size="11.5">nest</tspan><tspan class="mathn" dy="5">}</tspan></text>
+<text x="1212" y="572" text-anchor="middle" font-size="13.5" fill="#555555">(normalized profile &amp; skill geodesic costs)</text>
+
+<rect x="1056" y="592" width="312" height="62" rx="8" class="pink"/>
+<text x="1212" y="622" text-anchor="middle" class="math r" font-size="18">W<tspan class="mathn" dy="3.5" font-size="12">1</tspan><tspan class="mathn" dy="-3.5">(</tspan><tspan class="b">q</tspan><tspan dy="3.5" font-size="12">o</tspan><tspan class="mathn" dy="-3.5">, </tspan><tspan class="b">q</tspan><tspan dy="3.5" font-size="12">k</tspan><tspan class="mathn" dy="-3.5">; </tspan><tspan class="b">D</tspan><tspan class="mathn">) = min &#8721;</tspan><tspan dy="4" font-size="11">i,j</tspan><tspan dy="-4"> D</tspan><tspan dy="3.5" font-size="11.5">ij</tspan><tspan class="mathn" dy="-3.5"> &#928;</tspan><tspan dy="3.5" font-size="11.5">ij</tspan></text>
+<path d="M1313 606 q3.2 -2.2 6.4 0 q3.2 2.2 6.4 0" fill="none" stroke="#b01e1e" stroke-width="1.3"/>
+<text x="1212" y="644" text-anchor="middle" font-size="13.5" fill="#555555">(HiGHS dual simplex LP &#183; zero entropic bias)</text>
+
+<!-- Exact support-reduction box -->
+<rect x="1394" y="532" width="242" height="122" rx="8" class="soft"/>
+<text x="1515" y="556" text-anchor="middle" class="b" font-size="16">Exact support-reduction</text>
+<rect x="1406" y="568" width="218" height="74" rx="7" class="box"/>
+<text x="1515" y="594" text-anchor="middle" font-size="17.5">52 &#215; 52 <tspan font-size="15" fill="#555555">(2,704 vars)</tspan></text>
+<path d="M1422 618 h28" class="arr"/>
+<text x="1458" y="624" class="math r b" font-size="17"><tspan class="mathn">&#8804; 676 vars (&#8805; 4&#215;)</tspan></text>
+
+<!-- Stage 3 -> Stage 4 down arrow -->
+<path d="M823 666 h19 v10 h7 l-16.5 15 l-16.5 -15 h7 z" fill="#111111"/>
+
+<!-- ==================== STAGE 4 ==================== -->
+<rect x="15" y="691" width="1635" height="198" rx="11" class="panel"/>
+<rect x="29" y="700" width="106" height="31" rx="7" fill="#111111"/>
+<text x="82" y="722" text-anchor="middle" class="bdg" style="fill:#ffffff">Stage 4</text>
+<text x="148" y="723" class="hdr">AUDIT AND DOWNSTREAM OUTCOMES</text>
+
+<!-- Matched occupation pairs -->
+<rect x="32" y="742" width="244" height="132" rx="8" class="box"/>
+<text x="154" y="766" text-anchor="middle" class="b" font-size="16.5">Matched occupation pairs</text>
+<rect x="52" y="802" width="32" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<rect x="59" y="795" width="32" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<rect x="66" y="788" width="32" height="40" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text x="180" y="809" text-anchor="middle" class="math" font-size="18.5">(o, k) <tspan class="mathn" font-size="17">with</tspan></text>
+<rect x="122" y="820" width="116" height="36" rx="6" class="pink"/>
+<text x="180" y="845" text-anchor="middle" class="math r b" font-size="19"><tspan class="mathn">|&#916;</tspan>Z<tspan class="mathn">| &#8804; </tspan>&#948;</text>
+
+<path d="M276 808 h30" class="arr"/>
+
+<!-- Multi-tier audit outputs (per pair) -->
+<rect x="308" y="732" width="386" height="145" rx="8" class="box"/>
+<text x="322" y="754" class="b" font-size="16.5">Multi-tier audit outputs (per pair)</text>
+
+<!-- Sub-card 1: Base-2 JS distance d_JS(o,k) -->
+<rect x="320" y="764" width="176" height="50" rx="6" class="box"/>
+<!-- Mini balance-scale vector icon -->
+<path d="M332 798 h18 M341 776 v22 M331 781 h20 M331 781 l-4 9 h8 z M351 781 l-4 9 h8 z" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="424" y="784" text-anchor="middle" class="b" font-size="14.5">JS distance</text>
+<text x="424" y="804" text-anchor="middle" class="math r" font-size="16.5">d<tspan class="mathn" dy="3.5" font-size="11">JS</tspan><tspan class="mathn" dy="-3.5">(</tspan>o<tspan class="mathn">, </tspan>k<tspan class="mathn">)</tspan></text>
+
+<!-- Sub-card 2: Exact W_1 -->
+<rect x="504" y="764" width="178" height="50" rx="6" class="box"/>
+<path d="M515 784 h18 m-4 -4 l4 4 l-4 4 M533 794 h-18 m4 -4 l-4 4 l4 4" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="608" y="784" text-anchor="middle" class="b" font-size="14.5">Exact W<tspan dy="3" font-size="10.5">1</tspan></text>
+<text x="608" y="804" text-anchor="middle" class="math r" font-size="16">W<tspan class="mathn" dy="3" font-size="11">1</tspan><tspan class="mathn" dy="-3">(</tspan><tspan class="b">q</tspan><tspan dy="3" font-size="11">o</tspan><tspan class="mathn" dy="-3">, </tspan><tspan class="b">q</tspan><tspan dy="3" font-size="11">k</tspan><tspan class="mathn" dy="-3">; </tspan><tspan class="b">D</tspan><tspan class="mathn">)</tspan></text>
+
+<!-- Sub-card 3: Revision P90 -->
+<rect x="320" y="820" width="176" height="50" rx="6" class="box"/>
+<path d="M332 856 v-12 M338 856 v-19 M344 856 v-15 M350 856 v-23 M329 856 h24" fill="none" stroke="#111111" stroke-width="1.6"/>
+<text x="424" y="840" text-anchor="middle" class="b" font-size="14.5">Revision P90</text>
+<text x="424" y="860" text-anchor="middle" class="math r" font-size="16.5">&#964;<tspan class="mathn" dy="3.5" font-size="11">90</tspan><tspan class="mathn" dy="-8" font-size="11">(<tspan class="math">w</tspan>)</tspan></text>
+
+<!-- Sub-card 4: Exceedance shares -->
+<rect x="504" y="820" width="178" height="50" rx="6" class="box"/>
+<text x="524" y="853" text-anchor="middle" class="b" font-size="22">%</text>
+<text x="608" y="840" text-anchor="middle" class="b" font-size="14.5">Exceedance share</text>
+<text x="608" y="860" text-anchor="middle" class="math r" font-size="16.5">E<tspan dy="3.5" font-size="11.5">w</tspan><tspan class="mathn" dy="-8" font-size="11">(<tspan class="math">r</tspan>)</tspan></text>
+
+<!-- Branching arrows to Predictive & Macro lanes -->
+<path d="M694 804 h24 v-46 h28" class="arr"/>
+<path d="M718 804 v36 h28" class="arr"/>
+
+<!-- ===== TOP LANE: Predictive models ===== -->
+<rect x="748" y="718" width="888" height="76" rx="8" class="box"/>
+<rect x="758" y="724" width="170" height="27" rx="5" class="pink"/>
+<text x="843" y="743" text-anchor="middle" class="b r" font-size="15.5">Predictive models</text>
+<!-- Database cylinder icon -->
+<g transform="translate(765,759)" fill="none" stroke="#111111" stroke-width="1.4">
+  <ellipse cx="9" cy="4" rx="9" ry="3.5"/>
+  <path d="M0,4 v16 c0,2 4,3.5 9,3.5 s9,-1.5 9,-3.5 v-16"/>
+  <path d="M0,12 c0,2 4,3.5 9,3.5 s9,-1.5 9,-3.5"/>
+</g>
+<text x="792" y="770" class="b" font-size="14.5">3 AI Vendors</text>
+<text x="792" y="787" font-size="13" fill="#333333">(Anthropic, MSFT, OpenAI)</text>
+
+<text x="980" y="768" text-anchor="middle" class="b" font-size="22">+</text>
+
+<rect x="998" y="739" width="114" height="44" rx="6" class="box"/>
+<text x="1055" y="758" text-anchor="middle" class="b" font-size="14.5">Controls</text>
+<text x="1055" y="776" text-anchor="middle" font-size="14">(<tspan class="math">X</tspan>)</text>
+
+<path d="M1112 761 h26" class="arr"/>
+
+<rect x="1140" y="739" width="194" height="44" rx="6" class="box"/>
+<text x="1237" y="758" text-anchor="middle" class="b" font-size="14.5">Dual CV (19 models)</text>
+<text x="1237" y="776" text-anchor="middle" font-size="13.5">5-Fold &amp; 22-Fold LOGO</text>
+
+<path d="M1334 761 h26" class="arr"/>
+
+<rect x="1362" y="739" width="132" height="44" rx="6" class="box"/>
+<text x="1428" y="767" text-anchor="middle" class="b" font-size="15">OOS <tspan class="math">R</tspan><tspan dy="-5" font-size="11">2</tspan><tspan dy="5"> / RMSE</tspan></text>
+
+<rect x="1502" y="739" width="122" height="44" rx="6" class="box"/>
+<text x="1563" y="767" text-anchor="middle" class="b" font-size="15.5">+&#916;<tspan dy="3.5" font-size="12" font-weight="400">leak</tspan></text>
+
+<!-- ===== BOTTOM LANE: Macro-labor regressions ===== -->
+<rect x="748" y="801" width="888" height="76" rx="8" class="box"/>
+<rect x="758" y="807" width="206" height="27" rx="5" class="pink"/>
+<text x="861" y="826" text-anchor="middle" class="b r" font-size="15.5">Macro-labor regressions</text>
+<!-- Database cylinder icon -->
+<g transform="translate(765,842)" fill="none" stroke="#111111" stroke-width="1.4">
+  <ellipse cx="9" cy="4" rx="9" ry="3.5"/>
+  <path d="M0,4 v16 c0,2 4,3.5 9,3.5 s9,-1.5 9,-3.5 v-16"/>
+  <path d="M0,12 c0,2 4,3.5 9,3.5 s9,-1.5 9,-3.5"/>
+</g>
+<text x="792" y="853" class="b" font-size="14.5">Census ACS PUMS</text>
+<text x="792" y="870" font-size="13" fill="#333333">(4.22M workers, 4 cohorts)</text>
+
+<text x="980" y="851" text-anchor="middle" class="b" font-size="22">+</text>
+
+<rect x="998" y="822" width="114" height="44" rx="6" class="box"/>
+<text x="1055" y="841" text-anchor="middle" class="b" font-size="14.5">Controls</text>
+<text x="1055" y="859" text-anchor="middle" font-size="14">(<tspan class="math">X</tspan> + FE)</text>
+
+<path d="M1112 844 h26" class="arr"/>
+
+<rect x="1140" y="822" width="194" height="44" rx="6" class="box"/>
+<text x="1237" y="841" text-anchor="middle" class="b" font-size="14.5">WLS / OLS + LOGO</text>
+<text x="1237" y="859" text-anchor="middle" font-size="13.5">Emp.-wt &amp; Eq.-wt</text>
+
+<path d="M1334 844 h26" class="arr"/>
+
+<rect x="1362" y="822" width="132" height="44" rx="6" class="box"/>
+<text x="1428" y="850" text-anchor="middle" class="b" font-size="15">HC1 Wald</text>
+
+<rect x="1502" y="822" width="122" height="44" rx="6" class="box"/>
+<text x="1563" y="850" text-anchor="middle" class="b" font-size="15">BH-FDR</text>
+
+<!-- ==================== LEGEND ==================== -->
+<rect x="15" y="899" width="1635" height="35" rx="9" class="panel"/>
+<text x="32" y="922" class="b" font-size="16.5">Legend:</text>
+<path d="M118 916 h38" class="arr"/>
+<text x="166" y="922" font-size="14.5">Process flow (data / computation)</text>
+
+<path d="M412 916 h16 v-8 h18 M428 916 v8 h18" fill="none" stroke="#111111" stroke-width="1.6"/>
+<path d="M440 908 h8" class="arr"/>
+<path d="M440 924 h8" class="arr"/>
+<text x="462" y="922" font-size="14.5">Branch to downstream analysis</text>
+
+<rect x="694" y="907" width="44" height="19" rx="5" class="pink"/>
+<text x="748" y="922" font-size="14.5">Key formula / primary output</text>
+
+<rect x="966" y="907" width="40" height="19" rx="5" fill="#f0a8a8"/>
+<text x="1016" y="922" font-size="14.5">Red: positive / amplifying mass (<tspan class="math r b">P</tspan><tspan class="math r" dy="3" font-size="11">o</tspan><tspan dy="-3">)</tspan></text>
+
+<rect x="1308" y="907" width="40" height="19" rx="5" fill="#bcd6f2"/>
+<text x="1358" y="922" font-size="14.5">Blue: negative / buffering mass (<tspan class="math bl b">N</tspan><tspan class="math bl" dy="3" font-size="11">o</tspan><tspan dy="-3">)</tspan></text>
+</svg>

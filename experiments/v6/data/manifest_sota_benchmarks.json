@@ -1,0 +1,23 @@
+[
+  {
+    "label": "OpenAI Science 2024 occ_level",
+    "url": "https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv",
+    "file": "openai_science2024_occ_level.csv",
+    "bytes": 126022,
+    "sha256": "40c74f53de40aec91c0017d80690cbba915f83a8bb414bcf2f884692f1749acb"
+  },
+  {
+    "label": "Microsoft 2025 ai_applicability_scores",
+    "url": "https://raw.githubusercontent.com/microsoft/working-with-ai/main/ai_applicability_scores.csv",
+    "file": "msft_2025_ai_applicability_scores.csv",
+    "bytes": 50018,
+    "sha256": "204c7e6a5ec704156212f88a6282dba7508c8b90e5df7c0d590088b2b44aa7d2"
+  },
+  {
+    "label": "Microsoft 2025 soc_metrics",
+    "url": "https://raw.githubusercontent.com/microsoft/working-with-ai/main/soc_metrics.csv",
+    "file": "msft_2025_soc_metrics.csv",
+    "bytes": 183048,
+    "sha256": "c452eb71acf0cca7cfd236025a124802d148fed6c31f5e1baa342dd7d1babbfa"
+  }
+]

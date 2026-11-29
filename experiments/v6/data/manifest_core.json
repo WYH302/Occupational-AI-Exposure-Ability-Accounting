@@ -1,0 +1,226 @@
+[
+  {
+    "label": "FRS 2021 AIOE Appendix",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/AIOE_DataAppendix.xlsx",
+    "path": "data\\raw\\frs\\AIOE_DataAppendix.xlsx",
+    "bytes": 170359,
+    "sha256": "c123b4c64840aff3568ae6c97256678719b88a74d45b6362dbefb5af34667b95",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS 2023 Language Modeling AIOE",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Language%20Modeling%20AIOE%20and%20AIIE.xlsx",
+    "path": "data\\raw\\frs\\Language_Modeling_AIOE_and_AIIE.xlsx",
+    "bytes": 55714,
+    "sha256": "ccdd1fb916dfa404914367eafde7c00b7148ea86f18fe616240bc85cf6131c8b",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS 2023 Image Generation AIOE",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Image%20Generation%20AIOE%20and%20AIIE.xlsx",
+    "path": "data\\raw\\frs\\Image_Generation_AIOE_and_AIIE.xlsx",
+    "bytes": 55523,
+    "sha256": "62c310544a6c1181037484b4c4017443c8d32661a0bdd482967a108aa224f5f7",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS Input abilities_2020.dta",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/abilities_2020.dta",
+    "path": "data\\raw\\frs\\abilities_2020.dta",
+    "bytes": 9472043,
+    "sha256": "de4a03fc4ba2cace7f80e5334746b0e7035cc776d8da2110117046969da9671a",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS Input application_list.dta",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/application_list.dta",
+    "path": "data\\raw\\frs\\application_list.dta",
+    "bytes": 2145,
+    "sha256": "38726553400e526d61db50cc50d06dd0eed499614c609f28438fa9f25f5feffc",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS Input mturk_mapping_matrix.dta",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/mturk_mapping_matrix.dta",
+    "path": "data\\raw\\frs\\mturk_mapping_matrix.dta",
+    "bytes": 39585,
+    "sha256": "22e8ec467acedd11924c64c5e5d13e665447ee67fb4b3a52d717cebe0cca14ee",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS Input occ_title_2020.dta",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/occ_title_2020.dta",
+    "path": "data\\raw\\frs\\occ_title_2020.dta",
+    "bytes": 96027,
+    "sha256": "0487f496c015ddda3d4ac98fe6fc8d90f84158c60516401d63ba6ecb6956435d",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS Input construction.do",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Input/AIOE%2C%20AIIE%2C%20and%20AIGE%20Construction.do",
+    "path": "data\\raw\\frs\\AIOE_Construction.do",
+    "bytes": 12223,
+    "sha256": "eea9639788339673e524c1c4f893ec4cefd8a5066df133dc35e175d794e68a71",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS GenAI Master.do",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Generative%20AI/Generative%20AI%20Master.do",
+    "path": "data\\raw\\frs\\Generative_AI_Master.do",
+    "bytes": 15129,
+    "sha256": "a174637b456ebbd517b19ef2ee10ae6769fea3175922407ef5a7dd0d64970fc1",
+    "status": "downloaded"
+  },
+  {
+    "label": "FRS GenAI application_variations.dta",
+    "url": "https://raw.githubusercontent.com/AIOE-Data/AIOE/main/Generative%20AI/application_variations.dta",
+    "path": "data\\raw\\frs\\application_variations.dta",
+    "bytes": 16665,
+    "sha256": "3c86f4bf9665098ab0843a4a8ce5ac9b31301e82cec8f91200dbdbe3af45757a",
+    "status": "downloaded"
+  },
+  {
+    "label": "O*NET 24.3 Excel ZIP",
+    "url": "https://www.onetcenter.org/dl_files/database/db_24_3_excel.zip",
+    "path": "data\\raw\\onet\\db_24_3_excel.zip",
+    "bytes": 48432234,
+    "sha256": "c7c322166e01904c7ddf2c57347096696b1185b6023e1e97461e94127360fb6c",
+    "status": "downloaded"
+  },
+  {
+    "label": "O*NET 27.1 Excel ZIP",
+    "url": "https://www.onetcenter.org/dl_files/database/db_27_1_excel.zip",
+    "path": "data\\raw\\onet\\db_27_1_excel.zip",
+    "bytes": 44216891,
+    "sha256": "3895b48b2f94ca6d82c2188668eeee45d604d1d76de95ad705a1667cea3e8e1e",
+    "status": "downloaded"
+  },
+  {
+    "label": "O*NET 30.3 Excel ZIP",
+    "url": "https://www.onetcenter.org/dl_files/database/db_30_3_excel.zip",
+    "path": "data\\raw\\onet\\db_30_3_excel.zip",
+    "bytes": 47514235,
+    "sha256": "78703906d5eb92faaa3d912164bbee7706658d85630143d9716df040f9a9f6aa",
+    "status": "downloaded"
+  },
+  {
+    "label": "Census 2018 Occ-SOC Crosswalk",
+    "url": "https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-occupation-code-list-and-crosswalk.xlsx",
+    "path": "data\\raw\\census\\2018-occupation-code-list-and-crosswalk.xlsx",
+    "bytes": 160312,
+    "sha256": "fca2818d691c32777a4cd733a9ab77c8c5bd47adcacd7ac3aa149bebd45b5f7f",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2026 labor_market job_exposure",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/labor_market_impacts/job_exposure.csv",
+    "path": "data\\raw\\anthropic\\job_exposure.csv",
+    "bytes": 37176,
+    "sha256": "4f0a3adf5feeb2ec5f5d02ab18cc5e851a2a4b8470bde84c0c9335017be12d68",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2026 labor_market task_penetration",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/labor_market_impacts/task_penetration.csv",
+    "path": "data\\raw\\anthropic\\task_penetration.csv",
+    "bytes": 1889822,
+    "sha256": "85bee872db1d55d3e9a7f4e89da5ae4a5d59aa8ec875d728fbf4b7d820984616",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-02 onet_task_mappings",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/onet_task_mappings.csv",
+    "path": "data\\raw\\anthropic\\r2025_02_onet_task_mappings.csv",
+    "bytes": 461306,
+    "sha256": "8de89c99f762146c9e46b2202c3501e2a14f11c5b44c61c8007021127b6c676e",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-02 onet_task_statements",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/onet_task_statements.csv",
+    "path": "data\\raw\\anthropic\\r2025_02_onet_task_statements.csv",
+    "bytes": 3592256,
+    "sha256": "82e4c418dc08475ef1263ad1e8c66ffa3357291370cd35ee1065ecea590597ec",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-02 bls_employment_may_2023",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/bls_employment_may_2023.csv",
+    "path": "data\\raw\\anthropic\\r2025_02_bls_employment_may_2023.csv",
+    "bytes": 1132,
+    "sha256": "4bbfd186cf0b87f6f57f7af86a9258ac457374440f32500b0a3515e64e35d51e",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-02 wage_data",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_02_10/wage_data.csv",
+    "path": "data\\raw\\anthropic\\r2025_02_wage_data.csv",
+    "bytes": 128047,
+    "sha256": "4453fc56402c94306e4749ad62b6f7c313f63d884ca99bab767a52e7d627b15f",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-03 auto_vs_aug_by_task",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_03_27/automation_vs_augmentation_by_task.csv",
+    "path": "data\\raw\\anthropic\\r2025_03_automation_vs_augmentation_by_task.csv",
+    "bytes": 561368,
+    "sha256": "f6570714a9af31ae783fd91bd7ee3b2e9cfabcbf522a30ba1aa9b1f230665e79",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-03 task_pct_v2",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_03_27/task_pct_v2.csv",
+    "path": "data\\raw\\anthropic\\r2025_03_task_pct_v2.csv",
+    "bytes": 435372,
+    "sha256": "0c20f184cd4a1e3d8ef3d77f500b32b62431ce61a3c2f133c3af7fa8429f97db",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-03 onet_task_statements",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_03_27/onet_task_statements.csv",
+    "path": "data\\raw\\anthropic\\r2025_03_onet_task_statements.csv",
+    "bytes": 3592256,
+    "sha256": "82e4c418dc08475ef1263ad1e8c66ffa3357291370cd35ee1065ecea590597ec",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2025-09 enriched_claude_ai",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2025_09_15/data/output/aei_enriched_claude_ai_2025-08-04_to_2025-08-11.csv",
+    "path": "data\\raw\\anthropic\\r2025_09_aei_enriched_claude_ai.csv",
+    "bytes": 26840881,
+    "sha256": "48a2c39f8a98ce7c2ba72767cbe3760fd55ba4a64a193abfecefc76d19852c09",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2026-03 raw_claude_ai",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_03_24/data/aei_raw_claude_ai_2026-02-05_to_2026-02-12.csv",
+    "path": "data\\raw\\anthropic\\r2026_03_aei_raw_claude_ai.csv",
+    "bytes": 103287181,
+    "sha256": "69ebf6f9afc1e3be45caab172a84ae09e78bf41b97e1c310100d81c8a35a7433",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2026-03 data_documentation",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_03_24/data_documentation.md",
+    "path": "data\\raw\\anthropic\\r2026_03_data_documentation.md",
+    "bytes": 17739,
+    "sha256": "0a194ff1e317567e8b5d68d581fa2e5f8a1d3112f71aa209d2caa408ee12a779",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI 2026-06 data_documentation",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_06_26/data_documentation.md",
+    "path": "data\\raw\\anthropic\\r2026_06_data_documentation.md",
+    "bytes": 7397,
+    "sha256": "1a01eeb7d34250b192aa9c906098bea1db971644e6bdb04497d87b7a4ed141a5",
+    "status": "downloaded"
+  },
+  {
+    "label": "AEI robot_exposure_occupations",
+    "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/robot_exposure/robot_exposure_occupations.csv",
+    "path": "data\\raw\\anthropic\\robot_exposure_occupations.csv",
+    "bytes": 47761,
+    "sha256": "bdb193200e2cf8f1cf353bbaa6e447ca97da7db2f29c830b0d05601801e7b271",
+    "status": "downloaded"
+  }
+]
