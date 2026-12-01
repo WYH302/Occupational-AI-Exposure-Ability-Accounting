@@ -10,7 +10,7 @@
 
 | 投稿系统槽位（File Designation） | 上传文件名 | 页数 / 内容 | 校验状态 |
 | :--- | :--- | :--- | :--- |
-| **Main Document (PDF)** *(审稿主 PDF)* | **`01_Main_Manuscript.pdf`** | **13 页**（舒展标准 IEEE 排版、全图表严格顶边占满栏宽、精简 2 句图注、含 63 篇文献与 7 位作者简介、纯矢量无渐变 AIES 2026 风格 Fig. 2） | `0 ov / 0 warn / 0 PUA` |
+| **Main Document (PDF)** *(审稿主 PDF)* | **`01_Main_Manuscript.pdf`** | **13 页**（舒展标准 IEEE 排版、全图表严格顶边占满栏宽且全在参考文献之前、精简 2 句图注、含 65 篇文献与 7 位完整作者简介、纯矢量无渐变 AIES 2026 风格 Fig. 2） | `0 ov / 0 warn / 0 PUA` |
 | **LaTeX Source Files (ZIP)** *(源码包 / Overleaf 一键导入)* | **`01_Main_LaTeX.zip`** | 9 文件全扁平（`main.tex`、`main.bbl`、`references_ieee.bib` + 6 张正文矢量 `.pdf` 图） | 空白目录 `pdflatex` 实测 **13 页零警告** |
 | **Supplementary Material (PDF)** *(审稿与 Xplore 补充材料)* | **`02_Supplementary_Material.pdf`** | **9 页**（Remark 1–2 推导、Prop. S1 证明、Tables S1–S11 含 10,000 次 Mantel 检验、Figs. S1–S2、22 篇文献；**不计入 12 页主文上限**） | `0 ov / 0 warn / 0 PUA` |
 | **Supplementary Source (ZIP)** *(可选附交源码)* | **`02_Supp_LaTeX.zip`** | 5 文件全扁平（`supplementary_material.tex`、`.bbl`、`.bib` + 2 张附表矢量 `.pdf` 图） | 空白目录 `pdflatex` 实测 **9 页零警告** |
